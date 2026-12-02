@@ -1,0 +1,65 @@
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--ink);
+  color: #fff;
+  border-bottom: 1px solid var(--d-line);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: var(--topbar-height);
+  padding: 0 var(--gutter);
+}
+
+.brand {
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.nav {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
+}
+
+.link {
+  color: var(--d-soft);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 8px 10px;
+  border-bottom: 2px solid transparent;
+}
+
+.link:hover {
+  color: #fff;
+}
+
+.link[aria-current='page'] {
+  color: #fff;
+  border-bottom-color: var(--d-cobalt);
+}
+
+/* The scrolling nav would clip an outline drawn outside the link. */
+.link:focus-visible {
+  outline-offset: -3px;
+}

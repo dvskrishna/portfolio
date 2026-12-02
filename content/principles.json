@@ -1,0 +1,134 @@
+[
+  {
+    "id": "start-where-the-work-happens",
+    "n": "01",
+    "area": "Discovery",
+    "title": "Start where the work happens",
+    "belief": "Nobody describes their work the way they actually do it. I map the real workflow first and write the requirement after.",
+    "stat": "20 → 7 MIN",
+    "statCaption": "Emergency triage time per patient, in a process simulation",
+    "brief": "Manual triage takes about [[20 minutes]] a patient, behind emergency-room waits that can pass eight hours. I designed the intake around how people really describe pain: they [[type, speak or tap]] a 3D body model. In a process simulation, a 20-minute triage became a 7-minute one.",
+    "story": "Emergency-room waits can pass eight hours, and manual triage alone takes about 20 minutes a patient. I started from [[how people actually describe]] what is wrong with them. A patient [[types, speaks or taps]] a 3D body model that asks where it hurts and what kind of pain. An ID lookup then pulls their past history from a prototype records database built on public data, so the suggestion rests on [[complete information]] and not on a rushed interview. I lead the team of five that is building it, and it started as my postgraduate capstone.",
+    "outcome": "In a process simulation, triage time fell from about 20 minutes to 7. The triage model reached 83% accuracy on a held-out test split of public data.",
+    "steps": [
+      "I run discovery sessions and map each workflow to the points where a person makes a decision.",
+      "I interview the people who use the product and read their usage and support tickets before I set priorities.",
+      "I turn what I learn into a phased plan, a proof of concept and a cost estimate the client can weigh.",
+      "I spent two years on the customer side of a trading analytics product to learn what people pay for."
+    ],
+    "tool": null,
+    "toolName": null,
+    "askPrompt": "How do you find what a client really needs?",
+    "faqId": "find-the-real-need"
+  },
+  {
+    "id": "name-the-number",
+    "n": "02",
+    "area": "Outcomes",
+    "title": "Name the number, then follow it",
+    "belief": "I decide what success is measured by before the work starts. Then the number steers the roadmap, not the loudest opinion in the room.",
+    "stat": "+15%",
+    "statCaption": "Subscription conversion, after I rebuilt the pricing from churn data",
+    "brief": "On a trading analytics product I read [[churn, feedback and feature usage]] in SQL and Python, then rebuilt the pricing into [[tiers]] matched to each client segment. Subscription conversion rose 15%.",
+    "story": "On the customer side of a trading analytics product, I analysed [[churn, feedback and feature usage]] in SQL and Python, and used what it showed to rebuild the product into [[tiered plans]] matched to each client segment. Subscription conversion rose 15%. In the same role, structured engagement (product webinars, personalised onboarding and account health monitoring) raised client retention by 30%. Later, on a wealth platform, I defined the success measures: advisor activation, assets synced, transactions per advisor and transaction success rate. I built the [[weekly dashboard]] the team and the founders used to set priorities.",
+    "outcome": "Rebuilding the pricing from churn data lifted subscription conversion by 15%. Structured engagement raised client retention by 30%.",
+    "steps": [
+      "I write the success measures into the requirements. For an AI feature, that is the evaluation metrics, the guardrails and the fallback handling.",
+      "I build the weekly dashboard the team and the founders look at together.",
+      "I run A/B tests on flows to shorten the time to a user's first value.",
+      "After launch I watch the live deployment and feed what clients tell me back into the product."
+    ],
+    "tool": null,
+    "toolName": null,
+    "askPrompt": "How do you tell whether a product is working?",
+    "faqId": "tell-if-a-product-works"
+  },
+  {
+    "id": "know-what-one-answer-costs",
+    "n": "03",
+    "area": "Trade-offs",
+    "title": "Know what one answer costs",
+    "belief": "An AI feature has two bills: the quality it has to reach and what each answer costs. I set both limits before the first build.",
+    "stat": "150K → 40K",
+    "statCaption": "Tokens per task (both about), with output quality kept above 95%",
+    "brief": "I designed a [[token optimisation architecture]] that cut a task from about [[150K tokens]] to about 40K, with output quality kept above 95%. I applied it across client projects, which lowered their API costs.",
+    "story": "For a conversational agent that reads raw, unstructured input, I defined how it would be evaluated and structured its specification in four layers. It reached 95% inference accuracy and 97% response quality against commercial language-model baselines. Separately, I designed a [[token optimisation architecture]] that cut a task from about 150K tokens to about 40K, with output quality kept above 95%, and I applied it across client projects, where it lowered their API costs. On a paid product for an HR client I set the cost limit first: a full analysis comes back in under a minute at [[3 to 10 cents a run]], and users choose between two model providers.",
+    "outcome": "Tokens per task fell from about 150K to about 40K, a reduction of more than 70%, with output quality kept above 95%. A conversational agent I specified reached 95% inference accuracy and 97% response quality against commercial language-model baselines.",
+    "steps": [
+      "I put the cost and the response-time limits in the requirements, next to the accuracy target.",
+      "For each AI component I compare latency, throughput, compliance and upkeep, then choose the simplest option that meets the need.",
+      "I reduce what each task has to carry before I reach for a bigger model.",
+      "I price a feature by what one answer costs."
+    ],
+    "tool": "quality-cost",
+    "toolName": "Calculator",
+    "askPrompt": "How do you keep an AI feature affordable?",
+    "faqId": "keep-an-ai-feature-affordable"
+  },
+  {
+    "id": "build-the-brakes-first",
+    "n": "04",
+    "area": "Trust",
+    "title": "Build the brakes first",
+    "belief": "Where a mistake costs someone's money, health or data, I design the brakes before the engine.",
+    "stat": null,
+    "statCaption": null,
+    "brief": "Money, patients and personal data are where a wrong answer costs most. I write the [[guardrails]] into the requirements, defend against [[prompt injection]], and protect identity data with [[audit trails]] and role-based access.",
+    "story": "I have worked where a wrong answer costs the most: investors' money, emergency-room patients, people's careers and personal data. So I decide the controls before the feature. On client AI projects I write [[guardrails, fallback handling and ethical guidelines]] into the requirements, next to the accuracy target. I defend against [[prompt injection]] and unsafe input and output, following the OWASP guidance for language-model applications. On a regulated wealth platform I worked with engineering on privacy and security for identity data: one-time-password checks, role-based access and [[audit trails]]. I tested the triage model on data it had not seen, and I took its accuracy to a provincial health department as a case officials could evaluate.",
+    "outcome": "The guardrails, fallback handling and ethical guidelines are now part of the standard requirements template my team uses on client work.",
+    "steps": [
+      "I write guardrails, fallback handling and ethical guidelines into the requirements.",
+      "I defend against prompt injection and unsafe input and output, following the OWASP guidance.",
+      "I protect identity data with one-time-password checks, role-based access and audit trails.",
+      "I test a model on data it has not seen before I ask anyone to rely on it."
+    ],
+    "tool": "tradeoff",
+    "toolName": "Scorer",
+    "askPrompt": "How do you make an AI feature safe to rely on?",
+    "faqId": "make-an-ai-feature-safe"
+  },
+  {
+    "id": "small-enough-to-be-wrong-cheaply",
+    "n": "05",
+    "area": "Delivery",
+    "title": "Small enough to be wrong cheaply",
+    "belief": "I release the smallest thing that does the job, to a few real users first, so a mistake costs a fortnight and not a quarter.",
+    "stat": "5 MIN",
+    "statCaption": "Client onboarding on the first release, built paperless (about)",
+    "brief": "I launched a wealth platform's first version in the [[2020 lockdown]], paperless onboarding first, so advisors could keep signing up clients remotely. Onboarding took about [[five minutes]].",
+    "story": "I scoped and launched the wealth platform's first version during the [[2020 lockdown]]. I put [[paperless onboarding]] and exchange-routed transactions first, so advisors could keep signing up clients without meeting them. Client onboarding took about five minutes. From then on we released every two weeks, and the big changes went to a [[pilot group of advisors]] before everyone, behind a launch-readiness checklist.",
+    "outcome": "Client onboarding came down to about five minutes on the first release. Phased rollouts cut post-release defects by about 40%.",
+    "steps": [
+      "I put the one thing users cannot do without into the first release.",
+      "On AI products I move from first release to beta to production, with acceptance criteria and sign-off gates.",
+      "I roll a big change out to a pilot group first, then to everyone, behind a launch-readiness checklist.",
+      "I release on a short cycle, so a mistake costs a fortnight and not a quarter."
+    ],
+    "tool": null,
+    "toolName": null,
+    "askPrompt": "How do you get a product into users' hands?",
+    "faqId": "get-a-product-to-users"
+  },
+  {
+    "id": "fix-the-cause-not-the-ticket",
+    "n": "06",
+    "area": "Root cause",
+    "title": "Fix the cause, not the ticket",
+    "belief": "A failure that keeps coming back is a design problem. I trace it to its cause and fix it in the product, and the tickets fall.",
+    "stat": "−35%",
+    "statCaption": "Transaction-failure support tickets (about), after the product fixes",
+    "brief": "On a wealth platform, orders were rejected, mandates failed and data feeds drifted. I ran [[root cause analysis]] with engineering and partners and turned the repeat offenders into [[product fixes]]. Related support tickets fell by about 35%.",
+    "story": "On a wealth platform, orders were rejected, mandates failed and data feeds fell out of step. I owned those escalations. With engineering and partners I ran [[root cause analysis]] on each one, and I turned the ones that kept returning into [[product fixes]]. I mapped every identity-check rejection to a clear error state and an alert for the advisor. I designed the rules that match a client's holdings across data feeds [[automatically]], so advisors stopped tracking them by hand in spreadsheets.",
+    "outcome": "Support tickets tied to those failures fell by about 35%. Onboarding drop-offs caused by identity-check rejections fell by about a third. About 90% of holdings mismatches were resolved without anyone touching them.",
+    "steps": [
+      "I own the escalation, from the first failed transaction to the fix.",
+      "I find the cause, with engineering and partners, before I touch the symptom.",
+      "I turn each recurring issue into a product fix, a clear error state or an automatic rule.",
+      "I check the fix with automated tests before it ships."
+    ],
+    "tool": null,
+    "toolName": null,
+    "askPrompt": "What do you do when something keeps going wrong?",
+    "faqId": "when-something-keeps-going-wrong"
+  }
+]

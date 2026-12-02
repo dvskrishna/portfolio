@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "portfolio-as-a-product",
+    "status": "Building",
+    "title": "Portfolio as a product",
+    "summary": "Run like a product, with its own requirements, cost limits and release notes."
+  },
+  {
+    "slug": "saved-reels-knowledge-assistant",
+    "status": "Idea",
+    "title": "Saved-reels knowledge assistant",
+    "summary": "An AI assistant that turns saved short videos into a personal, searchable knowledge base."
+  }
+]

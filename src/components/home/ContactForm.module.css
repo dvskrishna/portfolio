@@ -1,0 +1,174 @@
+.form {
+  display: grid;
+  gap: 18px;
+}
+
+.title {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--d-text);
+}
+
+.pair {
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 600px) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field,
+.modes {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.field > span,
+.modes legend {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--d-soft);
+  padding: 0;
+}
+
+.field small {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  opacity: 0.85;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--d-line);
+  border-radius: 0;
+  color: var(--d-text);
+  font-size: 1rem;
+}
+
+.field textarea {
+  font: inherit;
+  resize: vertical;
+  min-height: 120px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #8591b3;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible,
+.mode input:focus-visible,
+.submit:focus-visible {
+  outline: 3px solid var(--d-glow);
+  outline-offset: 3px;
+}
+
+.field [aria-invalid='true'] {
+  border-color: #ff9b9b;
+}
+
+.error,
+.problem {
+  color: #ffb4b4;
+  font-size: 0.9rem;
+}
+
+.modes > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 4px;
+}
+
+.mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--d-text);
+  cursor: pointer;
+}
+
+.mode input {
+  accent-color: var(--d-glow);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.actions {
+  margin-top: 4px;
+}
+
+.submit {
+  padding: 15px 26px;
+  background: var(--d-cobalt);
+  color: #fff;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.submit:hover:not(:disabled) {
+  background: #fff;
+  color: var(--ink-2);
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.privacy {
+  font-size: 0.88rem;
+  color: var(--d-soft);
+  max-width: 52ch;
+}
+
+.done {
+  border-top: 4px solid var(--d-glow);
+  padding-top: 18px;
+}
+
+.done:focus-visible {
+  outline: 3px solid var(--d-glow);
+  outline-offset: 6px;
+}
+
+.done h3 {
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--d-text);
+}
+
+.done p {
+  margin-top: 8px;
+  color: var(--d-lede);
+}

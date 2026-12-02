@@ -1,0 +1,335 @@
+{
+  "name": "Krish Daggupati",
+  "role": "AI Product Lead",
+  "location": "Winnipeg, Canada",
+  "headline": "A product person who never stopped building.",
+  "headlineAccentWord": "building",
+  "pitch": "I lead AI products from an unclear problem to a result the business can measure.",
+  "headlineLines": [
+    "A product",
+    "person who",
+    "never stopped",
+    "building."
+  ],
+  "heroEyebrow": "AI Product Lead · Winnipeg, Canada",
+  "heroButtons": [
+    {
+      "label": "The six principles",
+      "action": "principles"
+    },
+    {
+      "label": "60-second tour",
+      "action": "tour"
+    },
+    {
+      "label": "Resume and contact",
+      "action": "about"
+    }
+  ],
+  "glance": [
+    {
+      "stat": "2 WKS → 1 DAY",
+      "caption": "Client migration time on a wealth platform"
+    },
+    {
+      "stat": "95%",
+      "caption": "AI agent accuracy, with token use cut by more than 70%"
+    },
+    {
+      "stat": "−90%",
+      "caption": "Manual data entry errors in logistics dispatch"
+    },
+    {
+      "stat": "98%+",
+      "caption": "Transaction success held through a regulatory change"
+    }
+  ],
+  "path": [
+    "Wrote code",
+    "Faced customers",
+    "Owned a product",
+    "Lead AI"
+  ],
+  "factsLine": "Nine years. Teams of 5, 12 and 17. A platform built from zero through acquisition. Postgraduate Diploma in AI. CAPM.",
+  "principlesHeading": "Six habits that shaped my work, and the results behind them.",
+  "email": "dvsk1026@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/dvskrishna",
+  "linkedinLabel": "linkedin.com/in/dvskrishna",
+  "nav": [
+    {
+      "id": "home",
+      "label": "Home"
+    },
+    {
+      "id": "principles",
+      "label": "Principles"
+    },
+    {
+      "id": "journey",
+      "label": "Journey"
+    },
+    {
+      "id": "writing",
+      "label": "Writing"
+    },
+    {
+      "id": "projects",
+      "label": "Projects"
+    },
+    {
+      "id": "about",
+      "label": "About"
+    }
+  ],
+  "pathDetail": [
+    {
+      "label": "I lead AI products",
+      "line": "Studied AI full time, then built the practice that delivers it to clients."
+    },
+    {
+      "label": "I owned the product",
+      "line": "Took a regulated wealth platform from nothing to an acquisition."
+    },
+    {
+      "label": "I faced the customer",
+      "line": "Led a team of 12 and learned what people pay for, and why they leave."
+    },
+    {
+      "label": "I wrote the code",
+      "line": "Built and supported banking software, and saw how much of it the business never sees."
+    }
+  ],
+  "pageHeadings": {
+    "journey": "Each role taught me the part the previous one was missing.",
+    "writing": "Notes on AI products that hold up in production.",
+    "projects": "What I am building, in the open.",
+    "about": "The space between a business problem and a working system."
+  },
+  "about": [
+    "I am an AI Product Lead based in Winnipeg. I started as a software engineer, spent two years on the customer side of a trading analytics product, then built a wealth-management platform from nothing as its product manager.",
+    "I went back to study AI full time, and now lead AI products from the first client conversation to production. I can sit with a client until the real problem is clear, write the requirements, design the architecture, and build the first version myself when that is the fastest way to learn."
+  ],
+  "credentials": [
+    "Postgraduate Diploma in Artificial Intelligence, University of Winnipeg",
+    "Bachelor of Engineering, Electronics and Instrumentation",
+    "Certified Associate in Project Management (PMI); PMP in progress"
+  ],
+  "ask": {
+    "title": "Ask about my work",
+    "placeholder": "Type a question",
+    "defaultPrompt": "Ask me anything about my work",
+    "pagePrompts": {
+      "journey": "Ask about any stage",
+      "writing": "Ask what I write about",
+      "projects": "Ask what I am building",
+      "about": "Ask how to reach me"
+    },
+    "noAnswer": "I do not have a prepared answer for that yet. Email me and I will reply directly.",
+    "submit": "Ask",
+    "fromLabel": "From",
+    "closestLabel": "Closest match"
+  },
+  "ui": {
+    "linkedinName": "LinkedIn",
+    "credentials": "Credentials",
+    "contact": "Contact",
+    "email": "Email",
+    "resume": "Download resume",
+    "outsideWork": "Outside work",
+    "allWriting": "All writing",
+    "notFoundEyebrow": "404",
+    "notFoundHeading": "Page not found",
+    "chooseHint": "Choose a principle below",
+    "dragHint": "Drag to turn · six sides, six principles",
+    "stepOf": "of",
+    "scrollCue": "Scroll for the next principle",
+    "swipeCue": "Swipe up for the next principle",
+    "continueCue": "Keep scrolling to continue",
+    "skipToJourney": "Skip to Journey",
+    "storyLink": "Method, story and tools",
+    "tourStop": "Stop tour",
+    "fullJourney": "Full journey",
+    "allProjects": "All projects",
+    "storyTab": "Story",
+    "methodTab": "Method",
+    "slideSwipeHint": "Swipe for the next principle",
+    "noPosts": "The first post is on its way.",
+    "resumeFile": "Krish-Daggupati-Resume.pdf",
+    "projectLink": "View the project",
+    "projectPost": "Read the write-up"
+  },
+  "tools": {
+    "tradeoff": {
+      "sliders": {
+        "value": "Value delivered",
+        "build": "Cost to build",
+        "run": "Cost to run",
+        "wrong": "Cost of a wrong result"
+      },
+      "verdictLabel": "Verdict",
+      "verdicts": {
+        "kill": {
+          "heading": "Kill it",
+          "sentence": "It costs as much as it returns. The effort belongs on something with a clearer payoff."
+        },
+        "scaleBack": {
+          "heading": "Scale it back",
+          "sentence": "A wrong result is expensive and the value does not justify the exposure. Keep the reliable part and make the rest rule-based or reviewed by a person."
+        },
+        "personInLoop": {
+          "heading": "Build it, with a person in the loop",
+          "sentence": "The value is there, but a wrong result is costly. Ship with human review, a fallback and an evaluation set before any automation."
+        },
+        "cheaperRoute": {
+          "heading": "Find a cheaper route",
+          "sentence": "The value is high but so is the cost. Look at buying, or at a narrower first version."
+        },
+        "build": {
+          "heading": "Build it",
+          "sentence": "Value clearly outweighs cost, and a wrong result is cheap to recover from. Ship in stages and measure."
+        }
+      }
+    },
+    "qualityCost": {
+      "questionLabel": "If the AI is wrong, what happens?",
+      "options": {
+        "retry": {
+          "label": "A user is mildly annoyed and retries",
+          "heading": "Automate, and measure",
+          "sentence": "Let it run on its own. Sample outputs weekly, track a quality metric, and give users an easy way to correct it."
+        },
+        "fix": {
+          "label": "It costs time or money to fix",
+          "heading": "Automate with a safety net",
+          "sentence": "Set a confidence threshold. Below it, route to a person. Keep a test set of past failures and run it on every change."
+        },
+        "harm": {
+          "label": "It could harm a person or create legal exposure",
+          "heading": "A person approves every output",
+          "sentence": "The AI drafts and a qualified person decides. Anything that must be exact, such as counts or amounts, comes from fixed rules."
+        }
+      },
+      "tasksLabel": "Tasks per month",
+      "tokensLabel": "Tokens per task",
+      "priceLabel": "Price per million tokens (USD)",
+      "resultLabel": "Starting design",
+      "nowLabel": "Monthly cost as entered",
+      "cutLabel": "With context cut by more than 70%",
+      "savedLabel": "Saved per month"
+    }
+  },
+  "idea": {
+    "eyebrow": "Let's connect",
+    "heading": "Let's give your idea a product shape.",
+    "accentWords": "product shape",
+    "lede": "Tell me what you are trying to build, however rough it is. I will come back to talk it through, from a first sketch to a working MVP and a roadmap, as the product lead and as the person who builds it.",
+    "steps": [
+      {
+        "label": "Frame",
+        "line": "Turn the idea into a problem, a user and one number to aim for."
+      },
+      {
+        "label": "Shape",
+        "line": "Cut it to the smallest version that can be wrong cheaply, and decide what stays out."
+      },
+      {
+        "label": "Build",
+        "line": "Prototype and build the working version myself, with the limits on quality and cost set first."
+      },
+      {
+        "label": "Learn",
+        "line": "Measure it against the number, then turn what it shows into the roadmap."
+      }
+    ],
+    "note": "A founder with an idea, a team with a gap to fill or a recruiter with a role: the first message can be one paragraph.",
+    "form": {
+      "heading": "Send me a message",
+      "name": "Your name",
+      "organisation": "Organisation",
+      "phone": "Phone",
+      "email": "Email",
+      "linkedin": "LinkedIn",
+      "linkedinPlaceholder": "Link to your profile",
+      "optional": "optional",
+      "message": "What would you like to talk about?",
+      "messagePlaceholder": "The idea, the problem behind it, or the role. A few lines is enough.",
+      "modeLabel": "How should I reach you?",
+      "modes": [
+        {
+          "value": "email",
+          "label": "Email"
+        },
+        {
+          "value": "phone",
+          "label": "Phone call"
+        },
+        {
+          "value": "video",
+          "label": "Video call"
+        },
+        {
+          "value": "linkedin",
+          "label": "LinkedIn message"
+        }
+      ],
+      "submit": "Send message",
+      "sending": "Sending",
+      "privacy": "What you send goes to my inbox only. I use it to reply, and nowhere else.",
+      "sentHeading": "Thank you. Your message is with me.",
+      "sentLine": "I read every message myself and will reply by the route you chose.",
+      "back": "Back to the page",
+      "failed": "The message did not go through. Please try again, or write to me at the email address in the footer.",
+      "unavailable": "The form is not available right now. Please write to me at the email address in the footer.",
+      "errors": {
+        "name": "Please enter your name.",
+        "email": "Please enter a valid email address.",
+        "phone": "Please enter a valid phone number.",
+        "phoneNeeded": "Please add a phone number, since you chose a phone call.",
+        "linkedin": "Please enter a LinkedIn link, or leave it empty.",
+        "message": "Please write a few words about what you have in mind.",
+        "mode": "Please choose how I should reach you."
+      }
+    }
+  },
+  "journeyNow": {
+    "heading": "What I bring now",
+    "summary": "I have been the engineer, the person facing the customer, the owner of a regulated product and a student of AI. So I can sit between the client, the business and the engineers and be understood by all three. I work where a mistake is expensive, and I put the controls in first.",
+    "fromLabel": "From",
+    "whatLabel": "What I do today because of it",
+    "principlesLabel": "Principle it feeds",
+    "rows": [
+      {
+        "from": "Studying AI",
+        "text": "I set the quality bar and the cost of each answer before the first build, and I test a model on data it has not seen.",
+        "principles": [
+          "know-what-one-answer-costs",
+          "build-the-brakes-first"
+        ]
+      },
+      {
+        "from": "Owning a regulated product",
+        "text": "I ship in stages, I keep the risks visible, and I protect people's data with one-time-password checks, role-based access and audit trails.",
+        "principles": [
+          "small-enough-to-be-wrong-cheaply",
+          "build-the-brakes-first"
+        ]
+      },
+      {
+        "from": "The customer's seat",
+        "text": "I start from how people actually use a product, I let the numbers decide the pricing, and I run the demos, webinars and onboarding that get people using it.",
+        "principles": [
+          "start-where-the-work-happens",
+          "name-the-number"
+        ]
+      },
+      {
+        "from": "The engineer's seat",
+        "text": "I can evaluate an architecture decision and lead that conversation with the engineers. I document the cause of a fault, not only the fix.",
+        "principles": [
+          "fix-the-cause-not-the-ticket"
+        ]
+      }
+    ],
+    "pathHeading": "How I got here"
+  }
+}

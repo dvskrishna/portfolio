@@ -1,0 +1,173 @@
+.timeline {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  border-top: 2px solid var(--text);
+}
+
+.row {
+  display: grid;
+  gap: 6px 28px;
+  padding: 22px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 700px) {
+  .row {
+    grid-template-columns: 150px 250px minmax(0, 1fr);
+  }
+
+  /* the carried bar runs under the whole chapter, in line with the story */
+  .carried {
+    grid-column: 3;
+  }
+}
+
+.years {
+  font-family: var(--display);
+  font-stretch: 68%;
+  font-weight: 900;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--cobalt);
+}
+
+.role {
+  font-weight: 800;
+  font-size: 1.2rem;
+  line-height: 1.15;
+}
+
+.context {
+  font-size: 0.88rem;
+  color: var(--steel);
+  margin-top: 3px;
+}
+
+.story {
+  display: grid;
+  gap: 12px;
+  max-width: 62ch;
+  min-width: 0;
+}
+
+/* small capitals above or before a part of the story */
+.label {
+  display: block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--steel);
+  margin-bottom: 2px;
+}
+
+/* the one thing taken into the next chapter */
+.took {
+  font-weight: 700;
+  border-left: 4px solid var(--cobalt);
+  padding-left: 12px;
+}
+
+.tookLabel {
+  color: var(--cobalt);
+}
+
+.arrival {
+  font-size: 0.92rem;
+  color: var(--steel);
+}
+
+/* what has been carried so far: one segment for each chapter after the first */
+.carried {
+  display: flex;
+  gap: 4px;
+  margin-top: 10px;
+  max-width: 62ch;
+}
+
+.carried i {
+  flex: 1;
+  height: 4px;
+  background: var(--line);
+}
+
+.carried i[data-on] {
+  background: var(--cobalt);
+}
+
+/* ---------- what the path adds up to, first on the page ---------- */
+.now {
+  background: var(--mist);
+  padding: var(--section-space) 0;
+  margin-top: 26px;
+}
+
+/* the heading over the chapters, which follow the block */
+.pathHeading {
+  font-weight: 900;
+  font-stretch: 108%;
+  font-size: clamp(1.8rem, 4.2vw, 3rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  padding-top: var(--section-space);
+}
+
+.nowHeading {
+  font-weight: 900;
+  font-stretch: 108%;
+  font-size: clamp(1.8rem, 4.2vw, 3rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.nowSummary {
+  margin-top: 16px;
+  max-width: 62ch;
+  font-size: clamp(1.05rem, 2vw, 1.22rem);
+  line-height: 1.5;
+}
+
+.seats {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  border-top: 2px solid var(--text);
+}
+
+.seat {
+  display: grid;
+  gap: 6px 28px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 900px) {
+  .seat {
+    grid-template-columns: 220px minmax(0, 1fr) 280px;
+  }
+}
+
+.seat h3 {
+  font-weight: 800;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.seat p {
+  max-width: 62ch;
+}
+
+.feeds {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.feeds a {
+  font-weight: 600;
+  font-size: 0.95rem;
+}

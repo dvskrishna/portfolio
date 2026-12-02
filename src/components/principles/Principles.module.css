@@ -1,0 +1,390 @@
+/* The Principles page. Sizes and spacing follow the reference draft. */
+
+/* the heading is smaller than on other pages, to leave room for a slide */
+.head {
+  padding-top: var(--page-head-space);
+}
+
+.heading {
+  font-weight: 900;
+  font-stretch: 108%;
+  font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  margin-top: 10px;
+}
+
+/* Below 900px each slide has the whole screen. The heading stays for screen readers. */
+@media (max-width: 899px) {
+  .head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    padding: 0;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0 12px;
+  /* the rule above the deck, kept to the width of the content */
+  border-bottom: 2px solid var(--text);
+}
+
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.numbers a {
+  font-family: var(--display);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--steel);
+  border-bottom: 3px solid var(--line);
+  padding: 4px 9px;
+}
+
+.numbers a[aria-current='true'] {
+  color: var(--text);
+  border-bottom-color: var(--cobalt);
+}
+
+.swipeHint {
+  font-size: 0.82rem;
+  color: var(--steel);
+}
+
+@media (min-width: 900px) {
+  .swipeHint {
+    display: none;
+  }
+}
+
+/* The arrows and tabs need script; without it they are not shown. */
+.arrows {
+  display: none;
+  gap: 8px;
+}
+
+[data-js] .arrows {
+  display: flex;
+}
+
+.arrows button {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--text);
+  background: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.arrows button[aria-disabled='true'] {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* a native scroller with snapping, one slide per principle */
+.deck {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  /* widened by the slides' side padding, so their text still lines up with the controls */
+  margin: 0 -6px;
+}
+
+.deck::-webkit-scrollbar {
+  display: none;
+}
+
+.deck:focus-visible {
+  outline-offset: -3px;
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  align-content: start;
+  /* the side padding keeps focus rings inside the scroller */
+  padding: 26px 6px 40px;
+  /* A link to a slide moves the deck sideways but leaves the page at its top. */
+  scroll-margin-top: 100vh;
+}
+
+@media (min-width: 900px) {
+  .slide {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 54px;
+    padding-top: 40px;
+  }
+}
+
+/* at least a screen under the top bar and the controls */
+@media (max-width: 899px) {
+  .slide {
+    min-height: calc(100svh - 179px);
+  }
+}
+
+/* ---------- left column ---------- */
+.number {
+  font-size: clamp(4.4rem, 13vw, 8.5rem);
+  color: var(--cobalt);
+}
+
+.title {
+  font-weight: 900;
+  font-stretch: 108%;
+  font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-top: 6px;
+}
+
+.belief {
+  margin-top: 14px;
+  font-size: 1.12rem;
+  max-width: 36ch;
+}
+
+.result {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.stat {
+  font-size: clamp(2.8rem, 7vw, 4.4rem);
+}
+
+.caption {
+  font-size: 0.92rem;
+  color: var(--steel);
+  margin-top: 6px;
+  max-width: 34ch;
+}
+
+/* ---------- tabs ---------- */
+.detail {
+  min-width: 0;
+}
+
+.tabs {
+  display: none;
+  border-bottom: 1px solid var(--line);
+}
+
+[data-js] .tabs {
+  display: flex;
+}
+
+.tabs button {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 10px 14px 9px;
+  color: var(--steel);
+  margin-bottom: -1px;
+}
+
+.tabs button[aria-selected='true'] {
+  color: var(--text);
+  border-bottom-color: var(--cobalt);
+}
+
+.tabs button:focus-visible {
+  outline-offset: -3px;
+}
+
+/* so that three tabs fit the narrowest screens */
+@media (max-width: 359px) {
+  .tabs button {
+    letter-spacing: 0.06em;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+.panel {
+  padding-top: 18px;
+}
+
+[data-js] .panel[data-selected='false'] {
+  display: none;
+}
+
+/* the tools only work with script */
+.panel[data-tool] {
+  display: none;
+}
+
+[data-js] .panel[data-tool][data-selected='true'] {
+  display: block;
+}
+
+.story {
+  font-size: clamp(1.12rem, 2.2vw, 1.32rem);
+  line-height: 1.5;
+  max-width: 40ch;
+}
+
+.outcome {
+  margin-top: 18px;
+  padding-left: 14px;
+  border-left: 4px solid var(--cobalt);
+  font-weight: 600;
+  max-width: 44ch;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 6px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1rem;
+}
+
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  font-family: var(--display);
+  font-stretch: 68%;
+  font-weight: 900;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--cobalt);
+}
+
+/* ---------- tools ---------- */
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 22px;
+}
+
+@media (min-width: 560px) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* only the labels are small: the fields keep the 17px body text, and under 16px an iPhone would
+   zoom the page when one is focused */
+.field label,
+.fieldHead {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.field label {
+  display: block;
+}
+
+.fieldHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.field input[type='range'] {
+  display: block;
+  width: 100%;
+  accent-color: var(--cobalt);
+  margin: 2px 0 8px;
+}
+
+.field input[type='number'],
+.field select {
+  display: block;
+  width: 100%;
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background-color: var(--paper);
+  margin-top: 4px;
+}
+
+.verdict {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* the reference sets this label on a full body line */
+.verdictLabel {
+  line-height: 26px;
+}
+
+.verdictHeading {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.verdictSentence {
+  font-size: 0.95rem;
+  margin-top: 6px;
+  max-width: 50ch;
+}
+
+.costs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 0;
+}
+
+/* the figure above its label */
+.costs div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.costs dd {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  color: var(--cobalt);
+  overflow-wrap: anywhere;
+}
+
+.costs dt {
+  font-size: 0.78rem;
+  color: var(--steel);
+}

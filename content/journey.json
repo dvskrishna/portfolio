@@ -1,0 +1,106 @@
+[
+  {
+    "years": "2016–18",
+    "role": "Software engineer",
+    "context": "Enterprise banking and investment applications",
+    "parts": [
+      {
+        "label": "What I did",
+        "text": "I built and supported Java and Spring services and the SQL behind their reports. I fixed defects against agreed deadlines, wrote the unit tests, and worked with QA to close each defect before a release."
+      },
+      {
+        "label": "What I saw",
+        "text": "I saw how software is built, tested, released and supported, and how much of that the business never sees."
+      }
+    ],
+    "took": {
+      "label": "I took with me",
+      "text": "I speak engineering. I can evaluate an architecture decision and lead that conversation with the engineers."
+    },
+    "arrival": null
+  },
+  {
+    "years": "2018–20",
+    "role": "Customer relations, then product analyst",
+    "context": "A trading analytics product with 90,000+ registered users",
+    "parts": [
+      {
+        "label": "What I did",
+        "text": "I started in customer relations, then hired and coached a team of 12 and ran the weekly demos and webinars. I read churn, feedback and usage in SQL and Python and rebuilt the pricing into tiers matched to each client segment. I wrote requirements for the product's machine-learning features and checked their outputs against business metrics. Within eight months I was a product analyst."
+      },
+      {
+        "label": "What it produced",
+        "text": "Subscription conversion rose 15% after the pricing change. Client retention rose 30% through structured engagement."
+      }
+    ],
+    "took": {
+      "label": "I took with me",
+      "text": "I start from how people use a product, and I do not stop at shipping. I run the demos, webinars and onboarding that get people using it."
+    },
+    "arrival": {
+      "label": "Why I moved",
+      "text": "I moved to the customer side to understand what people pay for."
+    }
+  },
+  {
+    "years": "2020–22",
+    "role": "Product manager",
+    "context": "A wealth-management platform in a regulated field, built from nothing",
+    "parts": [
+      {
+        "label": "What I did",
+        "text": "I launched the first version in the 2020 lockdown, with paperless onboarding first, and owned the roadmap from there. I led a cross-functional team of 17 without formal authority: seven engineers, four from marketing and six domain experts and analysts. When a financial regulator changed how investor money had to move, I re-planned delivery each time the deadlines moved, and the transaction success rate stayed above 98%. I reported to the founders, and I prepared the technical due diligence and the handover when the platform was acquired."
+      },
+      {
+        "label": "How far it went",
+        "text": "The platform grew to over 2,300 advisors."
+      }
+    ],
+    "took": {
+      "label": "I took with me",
+      "text": "I ship in stages, I keep the risks visible, and I lead people I do not manage."
+    },
+    "arrival": {
+      "label": "The move",
+      "text": "I took the step from shaping a roadmap to owning a product."
+    }
+  },
+  {
+    "years": "2023–24",
+    "role": "Back to school",
+    "context": "Postgraduate Diploma in Artificial Intelligence, full time",
+    "parts": [
+      {
+        "label": "What I did",
+        "text": "I studied machine learning, deep learning, language models, AI security and MLOps. My capstone was a healthcare application that predicts patient triage in real time."
+      }
+    ],
+    "took": {
+      "label": "I took with me",
+      "text": "I know how models fail, and how to test and secure one before anyone relies on it."
+    },
+    "arrival": {
+      "label": "Why I went back",
+      "text": "I wanted to understand AI well enough to build it."
+    }
+  },
+  {
+    "years": "2024–now",
+    "role": "AI product lead",
+    "context": "An early-stage AI solutions company",
+    "parts": [
+      {
+        "label": "What I do",
+        "text": "I built the company's AI product practice: the strategy, the delivery framework, the requirements template and the way we run a client engagement. I lead client discovery. I delivered a logistics dispatch system that cut manual data-entry errors by 90%, and a paid career assistant for an HR client that is now going to market. I lead the team of five building our emergency-room triage prototype, and I took it to a provincial health department."
+      }
+    ],
+    "took": {
+      "label": "What I am",
+      "text": "Every seat below, in one."
+    },
+    "arrival": {
+      "label": "How it began",
+      "text": "The capstone became a product."
+    }
+  }
+]

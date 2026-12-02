@@ -1,0 +1,95 @@
+[
+  {
+    "id": "find-the-real-need",
+    "question": "How do you find what a client really needs?",
+    "keywords": [
+      "real need",
+      "really needs",
+      "discovery",
+      "what a client needs",
+      "requirement"
+    ],
+    "answer": "I start where the work happens. I run discovery sessions, map each workflow to the points where a person makes a decision, and talk to the people who use the product before I set priorities. On a triage tool, that meant designing the intake around how people really describe pain: they type, speak or tap a 3D body model.",
+    "source": "Principle 01"
+  },
+  {
+    "id": "tell-if-a-product-works",
+    "question": "How do you tell whether a product is working?",
+    "keywords": [
+      "product is working",
+      "success measure",
+      "measure success",
+      "metric",
+      "working or not"
+    ],
+    "answer": "I decide what success is measured by before the work starts, then let that number steer the roadmap. On a trading analytics product I rebuilt the pricing from churn data, and subscription conversion rose 15%.",
+    "source": "Principle 02"
+  },
+  {
+    "id": "keep-an-ai-feature-affordable",
+    "question": "How do you keep an AI feature affordable?",
+    "keywords": [
+      "affordable",
+      "api cost",
+      "token",
+      "what one answer",
+      "price of an answer"
+    ],
+    "answer": "I set the quality and the cost of each answer as limits before the first build. I designed a token optimisation architecture that cut a task from about 150K tokens to about 40K, with output quality kept above 95%, and I applied it across client projects.",
+    "source": "Principle 03"
+  },
+  {
+    "id": "make-an-ai-feature-safe",
+    "question": "How do you make an AI feature safe to rely on?",
+    "keywords": [
+      "safe to rely",
+      "guardrail",
+      "prompt injection",
+      "owasp",
+      "ai security"
+    ],
+    "answer": "Where a mistake costs someone's money, health or data, I put the controls in before the feature. I write guardrails, fallback handling and ethical guidelines into the requirements, defend against prompt injection, and test a model on data it has not seen before anyone relies on it.",
+    "source": "Principle 04"
+  },
+  {
+    "id": "get-a-product-to-users",
+    "question": "How do you get a product into users' hands?",
+    "keywords": [
+      "into users",
+      "first version",
+      "ship small",
+      "first release",
+      "release small"
+    ],
+    "answer": "I release the smallest thing that does the job to a few real users first. I launched a wealth platform's first version in the 2020 lockdown with paperless onboarding first, and onboarding took about five minutes.",
+    "source": "Principle 05"
+  },
+  {
+    "id": "when-something-keeps-going-wrong",
+    "question": "What do you do when something keeps going wrong?",
+    "keywords": [
+      "keeps going wrong",
+      "root cause",
+      "recurring",
+      "support ticket",
+      "repeat failure"
+    ],
+    "answer": "I treat a failure that keeps returning as a design problem. On a wealth platform I ran root cause analysis with engineering and partners and turned the repeat offenders into product fixes. Related support tickets fell by about 35%.",
+    "source": "Principle 06"
+  },
+  {
+    "id": "teams-led",
+    "question": "What teams have you led?",
+    "keywords": [
+      "what teams",
+      "teams have you",
+      "teams of",
+      "team size",
+      "how many people",
+      "led a team",
+      "manage a team"
+    ],
+    "answer": "I hired, coached and led a team of 12 on the customer side of a trading analytics product. I led a cross-functional team of 17 through influence, not authority: seven engineers, four from marketing and six domain experts and analysts. I now lead the team of five that is building our emergency-room triage prototype.",
+    "source": "Journey"
+  }
+]

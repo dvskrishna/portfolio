@@ -1,0 +1,216 @@
+.section {
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+
+.band {
+  background: var(--mist);
+}
+
+.heading {
+  font-weight: 900;
+  font-stretch: 108%;
+  font-size: clamp(1.8rem, 4.2vw, 3rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  max-width: 20ch;
+  margin-top: 10px;
+}
+
+.lede {
+  margin-top: 14px;
+  max-width: 58ch;
+  color: var(--steel);
+  font-size: 1.05rem;
+}
+
+.path {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  margin: 26px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.path li {
+  padding: 16px 16px 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 760px) {
+  .path {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .path li + li {
+    padding-left: 16px;
+    border-left: 1px solid var(--line);
+  }
+}
+
+.path h3 {
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.path p {
+  line-height: 26px;
+  font-size: 0.9rem;
+  color: var(--steel);
+}
+
+.more {
+  margin-top: 18px;
+}
+
+.two {
+  display: grid;
+  gap: 36px;
+}
+
+@media (min-width: 820px) {
+  .two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.list li {
+  display: grid;
+  gap: 2px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.list h3 {
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.list p {
+  font-size: 0.88rem;
+  color: var(--steel);
+}
+
+/* In the reference the list's text style also reaches the status tag. Matched as approved. */
+.list li :global(.tag) {
+  font-size: 0.88rem;
+  color: var(--steel);
+}
+
+/* Closing invitation: the dark stage colours again, after the white block above. */
+.idea {
+  background: var(--ink-2);
+  color: var(--d-text);
+  padding: calc(var(--section-space) + 16px) 0;
+  border-bottom: 1px solid var(--d-line);
+}
+
+.ideaGrid {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 900px) {
+  .ideaGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+.ideaEyebrow {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--d-glow);
+}
+
+.ideaHeading {
+  font-weight: 900;
+  font-stretch: 108%;
+  font-size: clamp(2.2rem, 5.4vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+  margin-top: 10px;
+}
+
+.ideaHeading em {
+  font-style: normal;
+  color: var(--d-glow);
+}
+
+.ideaLede {
+  margin-top: 18px;
+  max-width: 46ch;
+  color: var(--d-lede);
+  font-size: 1.1rem;
+}
+
+.idea a:focus-visible {
+  outline-color: var(--d-glow);
+}
+
+.ideaSteps {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+  border-top: 1px solid var(--d-line);
+  counter-reset: step;
+}
+
+.ideaSteps li {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  column-gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--d-line);
+  counter-increment: step;
+}
+
+.ideaSteps li::before {
+  content: '0' counter(step);
+  grid-row: span 2;
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 68%;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--d-glow);
+}
+
+.ideaSteps h3 {
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.ideaSteps p {
+  font-size: 0.95rem;
+  color: var(--d-soft);
+}
+
+.ideaNote {
+  margin-top: 18px;
+  font-size: 0.92rem;
+  color: var(--d-soft);
+  max-width: 52ch;
+}
+
+.empty {
+  margin-top: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--steel);
+  font-size: 0.95rem;
+}

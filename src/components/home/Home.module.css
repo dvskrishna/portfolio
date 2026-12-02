@@ -1,0 +1,1006 @@
+/* Stacked layout: phones, small windows and no JavaScript. The pinned desktop mode is added
+   further down and is switched on by script only. */
+
+.intro {
+  --bar: 57px; /* the top bar with its border */
+  --screen: calc(100svh - var(--bar));
+  position: relative;
+  background: var(--ink);
+  color: var(--d-text);
+}
+
+.pin {
+  background: var(--stage-bg);
+}
+
+/* the accent outline is too faint on the dark stage */
+.intro :focus-visible {
+  outline-color: var(--d-glow);
+}
+
+/* ---------- State 1 ---------- */
+.heroTop {
+  display: grid;
+  justify-items: stretch;
+  gap: 26px;
+  padding: 34px var(--gutter) 0;
+}
+
+.heroEyebrow {
+  color: var(--d-soft);
+}
+
+.headline {
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  /* The second limit keeps the longest fixed line inside a 320px screen. */
+  font-size: min(clamp(2.5rem, 6.6vw, 5.1rem), calc((100vw - 48px) / 8.15));
+  margin-top: 14px;
+}
+
+.headline > span {
+  display: block;
+  white-space: nowrap;
+}
+
+.headline em {
+  font-style: normal;
+  color: var(--d-glow);
+}
+
+.pitch {
+  margin-top: 20px;
+  font-size: 1.16rem;
+  color: var(--d-lede);
+  max-width: 34ch;
+}
+
+.heroButtons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+@media (min-width: 640px) {
+  .heroButtons {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.heroButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid #fff;
+  color: #fff;
+  text-decoration: none;
+  padding: 11px 18px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.heroButton:hover {
+  border-color: var(--d-glow);
+}
+
+.filled {
+  background: var(--d-cobalt);
+  border-color: var(--d-cobalt);
+}
+
+/* Drawn, because the play and stop characters can turn into colour emoji on phones. */
+.playIcon,
+.stopIcon {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.85em;
+  background: currentcolor;
+}
+
+.playIcon {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.stopIcon {
+  height: 0.75em;
+}
+
+.portrait {
+  position: relative;
+  justify-self: center;
+  width: min(300px, 70vw);
+  aspect-ratio: 0.8;
+  margin: 8px 16px 0 0;
+  box-shadow: 16px 16px 0 var(--d-cobalt);
+}
+
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.band {
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--text);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.band li {
+  padding: 20px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.band li:nth-child(even) {
+  border-left: 1px solid var(--line);
+}
+
+/* The reference's rule for the band's cells also reaches each number, giving it the same
+   padding and, when stacked, a second rule above it. Matched as approved. */
+.bandStat {
+  display: block;
+  padding: 20px 18px;
+  border-top: 1px solid var(--line);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  color: var(--cobalt);
+}
+
+.band p {
+  font-size: 0.88rem;
+  color: var(--steel);
+  margin-top: 8px;
+  max-width: 24ch;
+}
+
+/* stacked only: State 1 eases back as it leaves the screen (set by script) */
+.intro[data-ease]:not([data-pin]) .heroLayer {
+  opacity: var(--ease-o);
+  transform: scale(var(--ease-s));
+}
+
+/* ---------- State 2 ---------- */
+.stageLayer {
+  scroll-margin-top: calc(var(--topbar-height) + 1px);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px var(--gutter) 26px;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .stage {
+    padding: 16px;
+  }
+}
+
+.identity {
+  display: grid;
+  gap: 12px;
+  align-content: center;
+  min-width: 0;
+}
+
+.path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.path span {
+  white-space: nowrap;
+}
+
+.facts {
+  font-size: 0.86rem;
+  color: var(--d-soft);
+  max-width: 40ch;
+}
+
+@media (min-width: 1000px) {
+  .stage {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 26px;
+    padding: 16px 30px 22px;
+    min-height: calc(100svh - var(--topbar-height) - 1px);
+  }
+}
+
+/* centre column */
+.scene {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.viewport {
+  position: relative;
+  /* as tall as leaves room for the hint, cues, buttons and progress bar */
+  height: clamp(300px, calc(100svh - var(--bar) - 250px), 700px);
+}
+
+.viewport canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* drag sideways to turn; a vertical swipe still scrolls the page */
+.draggable {
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.draggable:active {
+  cursor: grabbing;
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.fallbackNumber {
+  font-size: clamp(5rem, 20vw, 9rem);
+  color: var(--d-cobalt);
+}
+
+.fallbackTitle {
+  color: var(--d-soft);
+}
+
+.hint {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--d-soft);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+}
+
+.numbers {
+  display: flex;
+  gap: 2px;
+}
+
+.numbers > * {
+  font-family: var(--display);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 1.02rem;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid var(--d-line);
+  color: var(--d-soft);
+  text-decoration: none;
+  padding: 5px 11px;
+}
+
+.numbers > [aria-current='true'] {
+  color: #fff;
+  border-bottom-color: var(--d-cobalt);
+}
+
+.stageButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid var(--d-line);
+  background: rgba(13, 20, 48, 0.6);
+  padding: 8px 14px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+}
+
+.stageButton {
+  cursor: pointer;
+}
+
+.stageButton:hover {
+  border-color: var(--d-glow);
+}
+
+.stageButton.filled {
+  background: var(--d-cobalt);
+  border-color: var(--d-cobalt);
+}
+
+.tourBar {
+  width: 100%;
+  height: 3px;
+  background: var(--d-line);
+  overflow: hidden;
+}
+
+.tourBar i {
+  display: block;
+  height: 100%;
+  background: var(--d-glow);
+  transform-origin: 0 50%;
+  /* the whole tour: six steps of 10 seconds */
+  animation: tour 60s linear both;
+}
+
+@keyframes tour {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* the bar moves one step at a time instead */
+@media (prefers-reduced-motion: reduce) {
+  .tourBar i {
+    animation: none;
+    transform: scaleX(var(--stepped));
+  }
+}
+
+/* right column */
+.detail {
+  display: grid;
+  gap: 12px;
+  align-content: center;
+  min-width: 0;
+}
+
+.eyebrowRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+
+.detailEyebrow {
+  color: var(--d-soft);
+}
+
+.eyebrowLink {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--d-glow);
+}
+
+.detailTitle {
+  font-weight: 900;
+  font-stretch: 108%;
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stat {
+  font-size: clamp(3rem, 5.6vw, 5rem);
+  color: var(--d-glow);
+}
+
+.caption {
+  font-size: 0.88rem;
+  color: var(--d-soft);
+  max-width: 36ch;
+}
+
+.belief {
+  font-size: 1.02rem;
+  color: var(--d-lede);
+  max-width: 38ch;
+  border-left: 3px solid var(--d-cobalt);
+  padding-left: 12px;
+}
+
+.brief {
+  font-size: 1rem;
+  max-width: 42ch;
+}
+
+.brief :global(.kw) {
+  color: var(--d-glow);
+}
+
+.detail .stageButton {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+@media (max-width: 999px) {
+  .viewport {
+    height: clamp(300px, 47svh, 520px);
+  }
+
+  .stat {
+    font-size: clamp(2.2rem, 11vw, 4rem);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- pinned desktop mode: [data-pin] is set by script only ---------- */
+
+.intro[data-pin] {
+  /* the screen under the top bar, plus 0.85 of it for the transition */
+  height: calc((100svh - var(--topbar-height) - 1px) * 1.85);
+}
+
+.intro[data-pin] .pin {
+  position: sticky;
+  top: calc(var(--topbar-height) + 1px);
+  height: calc(100svh - var(--topbar-height) - 1px);
+  overflow: hidden;
+  /* Clipped, not just hidden: a hidden box can still be scrolled, by focusing a control inside it,
+     which would shift the whole stage. A clipped box cannot scroll at all. */
+  overflow: clip;
+}
+
+.intro[data-pin] .heroLayer,
+.intro[data-pin] .stageLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.intro[data-pin] .heroLayer {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.intro[data-pin] .heroTop {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: end;
+  height: 100%;
+  min-height: 0;
+  padding: 0 64px;
+  gap: 40px;
+}
+
+.intro[data-pin] .heroText {
+  align-self: center;
+  padding-bottom: 10px;
+}
+
+.intro[data-pin] .headline {
+  font-size: clamp(2.5rem, min(6.4vw, 8.8svh), 5.1rem);
+}
+
+.intro[data-pin] .heroButtons {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.intro[data-pin] .portrait {
+  align-self: end;
+  justify-self: center;
+  height: 90%;
+  min-height: 0;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 0.56;
+  margin: 0;
+  border: 2px solid var(--d-cobalt);
+  box-shadow: 22px 22px 0 var(--d-cobalt);
+}
+
+.intro[data-pin] .band {
+  position: relative;
+  z-index: 4; /* above the travelling portrait */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 0;
+  padding: 0 46px;
+}
+
+.intro[data-pin] .band li {
+  border: 0;
+  padding: 18px 18px 16px;
+}
+
+.intro[data-pin] .band li + li {
+  border-left: 1px solid var(--line);
+}
+
+.intro[data-pin] .bandStat {
+  border: 0;
+  padding: 18px 18px 16px;
+  font-size: clamp(1.6rem, 2.5vw, 2.9rem);
+  white-space: nowrap;
+}
+
+.intro[data-pin] .band p {
+  margin-top: 6px;
+}
+
+.intro[data-pin] .stage {
+  height: 100%;
+  min-height: 0;
+}
+
+/* State 2 waits, unseen, until the transition brings it in. */
+.intro[data-pin] .stageLayer {
+  pointer-events: none;
+}
+
+.intro[data-pin] .path,
+.intro[data-pin] .facts,
+.intro[data-pin] .scene,
+.intro[data-pin] .detail {
+  opacity: var(--stage-o, 0);
+  transform: translateY(var(--stage-y, 30px));
+}
+
+/* State 1 only */
+.intro[data-pin] .heroEyebrow,
+.intro[data-pin] .heroButtons,
+.intro[data-pin] .band {
+  opacity: var(--hero-o, 1);
+}
+
+.intro[data-pin] .band {
+  transform: translateY(var(--band-y, 0));
+}
+
+/* pointer input passes from one state to the other during the transition */
+.intro[data-pin][data-ready]:not([data-hero-live]) .heroLayer {
+  pointer-events: none;
+}
+
+.intro[data-pin][data-stage-live] .stageLayer {
+  pointer-events: auto;
+}
+
+/* ---------- travelling elements and their placeholders ---------- */
+
+/* Placeholders mark where each traveller starts and lands. They are never seen. */
+.ghost {
+  display: none;
+}
+
+.intro[data-ready] .ghost {
+  display: block;
+  visibility: hidden;
+}
+
+.intro[data-ready] .portrait.ghost {
+  box-shadow: none;
+}
+
+.landPortrait {
+  width: 132px;
+  height: 132px;
+}
+
+.intro[data-pin] .headline.landHeadline {
+  font-size: clamp(1.8rem, 2.9vw, 3.1rem);
+  margin: 0;
+}
+
+.intro[data-pin] .pitch {
+  max-width: 28ch;
+}
+
+.intro[data-pin] .pitch.landPitch {
+  font-size: 1.04rem;
+  margin: 0;
+}
+
+/*
+ * Once measured, the one real portrait, headline and pitch leave the flow and are placed by the
+ * transition. Their containing block is .heroLayer, which fills the pinned panel.
+ */
+.intro[data-ready] .travelPortrait,
+.intro[data-ready] .travelHeadline,
+.intro[data-ready] .travelPitch {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  pointer-events: none;
+}
+
+.intro[data-ready] .travelPortrait {
+  z-index: 2; /* under the headline and pitch, as in the reference */
+  left: var(--img-x);
+  top: var(--img-y);
+  width: var(--img-w);
+  height: var(--img-h);
+  aspect-ratio: auto;
+  box-shadow: var(--img-off) var(--img-off) 0 var(--d-cobalt);
+}
+
+.intro[data-ready] .travelPortrait img {
+  transition: transform 0.15s ease-out;
+}
+
+.intro[data-ready][data-tilt] .travelPortrait img {
+  transform: perspective(600px) rotateY(var(--tilt-y)) rotateX(var(--tilt-x));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro[data-ready] .travelPortrait img {
+    transition: none;
+  }
+}
+
+.intro[data-ready] .headline.travelHeadline {
+  left: var(--h-x);
+  top: var(--h-y);
+  font-size: var(--h-size);
+}
+
+.intro[data-ready] .pitch.travelPitch {
+  left: var(--pitch-x);
+  top: var(--pitch-y);
+  width: var(--pitch-w);
+  max-width: none;
+  font-size: var(--pitch-size);
+}
+
+/* Small pinned windows: tighten State 1 so that it fits above the band. */
+@media (min-width: 1000px) and (max-width: 1150px) {
+  .intro[data-pin] .heroTop {
+    padding: 0 40px;
+    gap: 24px;
+  }
+
+  .intro[data-pin] .heroButton {
+    padding: 9px 12px;
+    font-size: 0.8rem;
+  }
+}
+
+/* The principle panel has up to seven items; on the shortest windows they sit closer together. */
+@media (min-height: 620px) and (max-height: 699px) {
+  .intro[data-pin] .detail {
+    gap: 6px;
+  }
+}
+
+@media (min-height: 620px) and (max-height: 700px) {
+  .intro[data-pin] .headline {
+    font-size: clamp(2.5rem, min(6.4vw, 8svh), 5.1rem);
+    margin-top: 10px;
+  }
+
+  .intro[data-pin] .pitch {
+    margin-top: 12px;
+    font-size: 1.04rem;
+  }
+
+  .intro[data-pin] .heroButtons {
+    margin-top: 18px;
+  }
+}
+
+.intro[data-ready] .identity {
+  gap: 16px;
+}
+
+/* ---------- phones: the opening fits one screen (decision A17) ---------- */
+
+@media (max-width: 640px) {
+  .intro:not([data-pin]) .heroLayer {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: var(--screen);
+  }
+
+  .intro:not([data-pin]) .heroTop {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 36%);
+    column-gap: 18px;
+    row-gap: 0;
+    align-content: center;
+    flex: 1;
+    padding-top: 16px;
+  }
+
+  .intro:not([data-pin]) .heroText {
+    display: contents;
+  }
+
+  .intro:not([data-pin]) :is(.heroEyebrow, .headline, .pitch) {
+    grid-column: 1 / -1;
+  }
+
+  .intro:not([data-pin]) .headline {
+    margin-top: 8px;
+  }
+
+  .intro:not([data-pin]) .pitch {
+    margin-top: 10px;
+    font-size: 1.04rem;
+  }
+
+  .intro:not([data-pin]) .heroButtons {
+    grid-column: 1;
+    align-self: center;
+    align-items: stretch;
+    margin-top: 14px;
+    gap: 8px;
+  }
+
+  .intro:not([data-pin]) .heroButton {
+    justify-content: center;
+    text-align: center;
+    padding: 9px 8px;
+    font-size: 0.74rem;
+  }
+
+  /* beside the buttons, with room for the accent block */
+  .intro:not([data-pin]) .portrait {
+    grid-column: 2;
+    align-self: center;
+    justify-self: stretch;
+    width: auto;
+    margin: 18px 10px 10px 0;
+    box-shadow: 10px 10px 0 var(--d-cobalt);
+  }
+
+  .intro:not([data-pin]) .band {
+    margin-top: 14px;
+  }
+
+  .intro:not([data-pin]) .band li {
+    padding: 9px 14px 10px;
+  }
+
+  .intro:not([data-pin]) .bandStat {
+    border: 0;
+    padding: 0;
+    font-size: min(1.65rem, 7.2vw);
+    white-space: nowrap;
+  }
+
+  .intro:not([data-pin]) .band p {
+    margin-top: 3px;
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+
+  /* the prism runs from edge to edge */
+  .scene .viewport {
+    margin: 0 -16px;
+  }
+}
+
+/* ---------- six stops ---------- */
+
+.stops {
+  display: none;
+}
+
+.intro[data-steps] .stops {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  pointer-events: none;
+}
+
+/* --s1 is where principle 01 stops: one screen down when pinned, after the opening when stacked */
+.intro[data-steps] .stops i {
+  position: absolute;
+  top: calc(var(--s1, var(--screen)) + var(--screen) * (var(--k) - 1));
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.intro[data-steps] .stops i:first-child {
+  top: 0;
+}
+
+/* pinned: the opening, six screens of stops, and the pinned screen itself */
+.intro[data-pin][data-steps] {
+  height: calc(var(--screen) * 7);
+}
+
+/* phones: the stage stays on screen while the six stops go by */
+.intro[data-steps]:not([data-pin]) .stageLayer {
+  height: calc(var(--screen) * 6);
+}
+
+.intro[data-steps]:not([data-pin]) .stage {
+  position: sticky;
+  top: var(--bar);
+  height: var(--screen);
+  align-content: center;
+  gap: 8px;
+  padding: 6px 16px;
+}
+
+.intro[data-steps]:not([data-pin]) .identity {
+  display: none;
+}
+
+.intro[data-steps]:not([data-pin]) .scene {
+  gap: 6px;
+}
+
+.intro[data-steps]:not([data-pin]) .viewport {
+  height: clamp(240px, calc(100svh - var(--bar) - 285px), 470px);
+}
+
+/* short phones: titles wrap to two lines, so the prism gives up some height */
+@media (max-height: 700px) {
+  .intro[data-steps]:not([data-pin]) .viewport {
+    height: clamp(210px, calc(100svh - var(--bar) - 330px), 470px);
+  }
+}
+
+.intro[data-steps]:not([data-pin]) .detail {
+  gap: 3px;
+}
+
+.intro[data-steps]:not([data-pin]) .detailTitle {
+  font-size: 1.35rem;
+}
+
+.intro[data-steps]:not([data-pin]) .stat {
+  font-size: min(2.4rem, 10vw);
+}
+
+.intro[data-steps]:not([data-pin]) .caption {
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.more {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 20px 16px 30px;
+  min-height: var(--screen);
+  align-content: start;
+}
+
+/* cues */
+.cue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 16px;
+  font-size: 0.82rem;
+  color: var(--d-lede);
+}
+
+.cue strong {
+  color: #fff;
+}
+
+.cueArrow {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 4px;
+  border-right: 2px solid var(--d-glow);
+  border-bottom: 2px solid var(--d-glow);
+  transform: translateY(-2px) rotate(45deg);
+  animation: nudge 1.6s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateY(2px) rotate(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cueArrow {
+    animation: none;
+  }
+}
+
+.skip {
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  color: var(--d-glow);
+  font-size: 0.82rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* the closer camera crops the outer rings: fade them out rather than cut them off */
+@media (min-width: 641px) {
+  .viewport canvas {
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  }
+}
+
+/* short phones: a tighter opening, so that it still fits one screen */
+@media (max-width: 640px) and (max-height: 700px) {
+  .intro:not([data-pin]) .heroTop {
+    padding-top: 10px;
+  }
+
+  .intro:not([data-pin]) .heroEyebrow {
+    font-size: 0.64rem;
+  }
+
+  .intro:not([data-pin]) .headline {
+    font-size: min(2.1rem, calc((100vw - 48px) / 8.15));
+    margin-top: 5px;
+  }
+
+  .intro:not([data-pin]) .pitch {
+    margin-top: 6px;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    max-width: none;
+  }
+
+  .intro:not([data-pin]) .heroButtons {
+    margin-top: 8px;
+    gap: 6px;
+  }
+
+  .intro:not([data-pin]) .heroButton {
+    padding: 6px;
+    font-size: 0.68rem;
+  }
+
+  .intro:not([data-pin]) .portrait {
+    margin: 10px 8px 8px 0;
+    box-shadow: 8px 8px 0 var(--d-cobalt);
+  }
+
+  .intro:not([data-pin]) .band {
+    margin-top: 8px;
+  }
+
+  .intro:not([data-pin]) .band li {
+    padding: 5px 12px 6px;
+  }
+
+  .intro:not([data-pin]) .bandStat {
+    font-size: min(1.35rem, 6.6vw);
+  }
+
+  .intro:not([data-pin]) .band p {
+    margin-top: 1px;
+    font-size: 0.7rem;
+    line-height: 1.28;
+  }
+}

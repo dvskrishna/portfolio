@@ -1,0 +1,250 @@
+/* Design tokens and shared base styles. Source: docs/design-system.md and the reference draft.
+   The site is single-theme by design. */
+:root {
+  color-scheme: light;
+
+  /* light pages */
+  --ink: #070b18;
+  --text: #0b1020;
+  --paper: #ffffff;
+  --mist: #f2f4f9;
+  --steel: #566078;
+  --line: #d8dce6;
+  --cobalt: #2146f5;
+  --cobalt-deep: #1634c8;
+
+  /* dark stage */
+  --ink-2: #0d1430;
+  --d-text: #f4f6fc;
+  --d-soft: #a9b3cf;
+  --d-line: #263056;
+  --d-cobalt: #3d5cff;
+  --d-glow: #8fa2ff;
+  --d-lede: #dfe5f6;
+  --stage-bg: radial-gradient(
+      60% 55% at 50% 45%,
+      #16215a 0%,
+      rgba(13, 20, 48, 0.6) 45%,
+      var(--ink) 78%
+    )
+    var(--ink);
+
+  /* type: the --font-* variables come from next/font (src/styles/fonts.ts) */
+  --display: var(--font-archivo), 'Arial Narrow', Arial, sans-serif;
+  --body: var(--font-hanken), 'Segoe UI', Arial, sans-serif;
+
+  /* layout */
+  --content-max: 1160px;
+  --gutter: 22px;
+  --topbar-height: 56px;
+  --section-space: 52px;
+  --page-head-space: 46px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--cobalt);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* shared type styles */
+.wrap {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.eyebrow {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+
+/* tall condensed numerals */
+.big {
+  font-family: var(--display);
+  font-stretch: 68%;
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -100px;
+  z-index: 40;
+  background: var(--paper);
+  color: var(--text);
+  padding: 10px 14px;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* a link to this element must not land it under the sticky top bar */
+.anchor {
+  scroll-margin-top: calc(var(--topbar-height) + 16px);
+}
+
+/* inner pages */
+.page {
+  padding-bottom: 50px;
+}
+
+/* status tag */
+.tag {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+}
+
+/* text link in the uppercase display style */
+.more {
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+  text-decoration: none;
+}
+
+.more:hover {
+  color: var(--cobalt-deep);
+  text-decoration: underline;
+}
+
+/* keyword highlight */
+.kw {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--cobalt);
+  transform-origin: 50% 60%;
+}
+
+/* one-time zoom, one word after another: first at 0.2s, then every 0.5s. Transform only. */
+.kw-play .kw {
+  animation: kw 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(0.2s + var(--turn, 0) * 0.5s);
+}
+
+@keyframes kw {
+  0% {
+    transform: scale(1);
+  }
+  28% {
+    transform: scale(1.38);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-play .kw {
+    animation: none;
+  }
+}
+
+/* Home's six stops (decision A17): the browser's own snapping, on only while Home holds the page. */
+html[data-snap] {
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: calc(var(--topbar-height) + 1px);
+}
+
+/* page heading: eyebrow and title at the top of an inner page */
+.page-head {
+  padding: var(--page-head-space) 0 8px;
+}
+
+.page-title {
+  font-weight: 900;
+  font-stretch: 108%;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+  margin-top: 10px;
+}
+
+/* The 404 page's links. This page and its heading use global styles only: its markup is part of
+   every page's payload, and a stylesheet of its own would be preloaded on every page without use. */
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 20px 0 0;
+  border-top: 2px solid var(--text);
+}
+
+/* a page section with nothing to list yet */
+.empty {
+  margin-top: 22px;
+  color: var(--steel);
+  font-size: 1.05rem;
+}
